@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>校园二手市场 - 登录</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 这里是一些临时样式，确保页面好看 */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: Arial, sans-serif; 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .login-box {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+        .login-box h2 { 
+            color: #333; 
+            margin-bottom: 30px;
+        }
+        .input-group { 
+            margin-bottom: 20px; 
+            text-align: left;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #555;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        .login-btn {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 14px;
+            width: 100%;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.3s;
+        }
+        .login-btn:hover {
+            background: #45a049;
+        }
+        .tip { 
+            margin-top: 20px; 
+            color: #777; 
+            font-size: 14px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #4CAF50;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-box">
+        <div class="logo">🛒 校园易物</div>
+        <h2>用户登录</h2>
+        
+        <div class="input-group">
+            <label for="username">用户名</label>
+            <input type="text" id="username" placeholder="请输入用户名">
+        </div>
+        
+        <div class="input-group">
+            <label for="password">密码</label>
+            <input type="password" id="password" placeholder="请输入密码">
+        </div>
+        
+        <button class="login-btn" onclick="login()">立即登录</button>
+        
+        <p class="tip">提示：这是一个演示系统，任意用户名密码均可登录</p>
+    </div>
+
+    <script>
+        // 登录函数
+        function login() {
+            // 1. 获取输入框的值
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            // 2. 简单验证（不能为空）
+            if(username === '' || password === '') {
+                alert('用户名和密码不能为空！');
+                return;
+            }
+            
+            // 3. 保存登录状态到浏览器（localStorage）
+            localStorage.setItem('isLogin', 'true');
+            localStorage.setItem('username', username);
+            
+            // 4. 跳转到首页（index.html）
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>

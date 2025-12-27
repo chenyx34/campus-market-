@@ -1,0 +1,170 @@
+/* 这里是所有页面的公共样式 */
+
+/* 1. 全局重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 2. 全局字体和背景 */
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    background-color: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
+}
+
+/* 3. 顶部导航条 */
+.header {
+    background: white;
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header h3 {
+    color: #4CAF50;
+    font-size: 20px;
+}
+
+#welcome {
+    color: #666;
+    font-size: 14px;
+}
+
+/* 4. 商品卡片样式 */
+.product-list {
+    padding: 15px;
+}
+
+.product-item {
+    background: white;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 15px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    transition: transform 0.3s;
+}
+
+.product-item:hover {
+    transform: translateY(-2px);
+}
+
+.product-title {
+    font-size: 16px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #222;
+}
+
+.product-desc {
+    color: #666;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.product-price {
+    color: #ff5500;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+/* 5. 底部导航栏 */
+.tab-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 12px 0;
+    border-top: 1px solid #eee;
+    max-width: 500px;
+    margin: 0 auto;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+}
+
+.tab-bar a {
+    text-decoration: none;
+    color: #666;
+    padding: 8px 16px;
+    border-radius: 20px;
+    transition: all 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-size: 12px;
+}
+
+.tab-bar a:hover {
+    background: #4CAF50;
+    color: white;
+}
+
+/* 6. 发布页面样式 */
+.publish-container {
+    padding: 20px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.publish-container input,
+.publish-container textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.publish-container textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+.publish-container button {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 14px;
+    width: 100%;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+/* 7. 我的页面样式 */
+.mine-container {
+    padding: 20px;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.user-info {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    margin-bottom: 20px;
+}
+
+.logout-btn {
+    background: #ff5500;
+    color: white;
+    border: none;
+    padding: 14px;
+    width: 100%;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}

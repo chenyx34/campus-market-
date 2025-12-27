@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>首页 - 校园二手市场</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <div class="header">
+        <h3>🛒 校园易物</h3>
+        <span id="welcome">加载中...</span>
+    </div>
+
+    <!-- 商品列表区域 -->
+    <div class="product-list" id="product-list">
+        <!-- 这里会通过JavaScript动态加载商品 -->
+        <p style="text-align: center; padding: 50px; color: #999;">正在加载商品...</p>
+    </div>
+
+    <!-- 底部导航栏 -->
+    <div class="tab-bar">
+        <a href="index.html">
+            <span style="font-size: 18px;">🏠</span>
+            <span>首页</span>
+        </a>
+        <a href="publish.html">
+            <span style="font-size: 18px;">➕</span>
+            <span>发布</span>
+        </a>
+        <a href="mine.html">
+            <span style="font-size: 18px;">👤</span>
+            <span>我的</span>
+        </a>
+    </div>
+
+    <script>
+        // 模拟的商品数据（真实项目中这些数据应该从服务器获取）
+        const mockProducts = [
+            { 
+                title: '二手教材《Flutter实战》', 
+                price: 25, 
+                desc: '九成新，无笔记，附带源代码',
+                seller: '张同学',
+                time: '3天前'
+            },
+            { 
+                title: '无线蓝牙耳机', 
+                price: 80, 
+                desc: 'AirPods Pro，音质良好，续航5小时',
+                seller: '李同学',
+                time: '1天前'
+            },
+            { 
+                title: '护眼台灯', 
+                price: 35, 
+                desc: 'LED光源，三档调光，保护视力',
+                seller: '王同学',
+                time: '5小时前'
+            },
+            { 
+                title: '自行车', 
+                price: 150, 
+                desc: '山地车，7成新，带锁',
+                seller: '赵同学',
+                time: '2天前'
+            },
+            { 
+                title: '计算器', 
+                price: 15, 
+                desc: '科学计算器，考试必备',
+                seller: '刘同学',
+                time: '1周前'
+            }
+        ];
+
+        // 页面加载完成后执行
+        document.addEventListener('DOMContentLoaded', function() {
+            // 1. 显示欢迎语
+            const username = localStorage.getItem('username') || '游客';
+            document.getElementById('welcome').textContent = `欢迎，${username}`;
+            
+            // 2. 加载并显示商品列表
+            loadProducts();
+        });
+
+        // 加载商品的函数
+        function loadProducts() {
+            const productList = document.getElementById('product-list');
+            
+            // 清空当前内容
+            productList.innerHTML = '';
+            
+            // 遍历商品数据，创建商品卡片
+            mockProducts.forEach(product => {
+                const productItem = document.createElement('div');
+                productItem.className = 'product-item';
+                productItem.innerHTML = `
+                    <div class="product-title">${product.title}</div>
+                    <div class="product-desc">${product.desc}</div>
+                    <div style="display: flex; justify-content: space-between; margin-top: 10px;">
+                        <span class="product-price">¥${product.price}</span>
+                        <span style="color: #999; font-size: 12px;">${product.seller} • ${product.time}</span>
+                    </div>
+                `;
+                
+                // 点击商品卡片
+                productItem.onclick = function() {
+                    alert(`你点击了：${product.title}\n价格：¥${product.price}\n卖家：${product.seller}`);
+                };
+                
+                productList.appendChild(productItem);
+            });
+        }
+    </script>
+</body>
+</html>

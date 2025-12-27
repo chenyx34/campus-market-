@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>我的 - 校园二手市场</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="header">
+        <h3>👤 个人中心</h3>
+        <span id="welcome"></span>
+    </div>
+
+    <div class="mine-container">
+        <!-- 用户信息卡片 -->
+        <div class="user-info">
+            <div style="font-size: 48px; margin-bottom: 10px;">👤</div>
+            <h2 id="username-display">加载中...</h2>
+            <p style="color: #666; margin: 10px 0;">校园二手交易平台用户</p>
+            <p style="color: #999; font-size: 14px;">注册时间：2024-03-01</p>
+        </div>
+        
+        <!-- 功能菜单 -->
+        <div style="background: white; border-radius: 10px; padding: 0; margin-bottom: 20px; overflow: hidden;">
+            <div style="padding: 15px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between;">
+                <span>📦 我发布的商品</span>
+                <span style="color: #999;">3个</span>
+            </div>
+            <div style="padding: 15px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between;">
+                <span>❤️ 我的收藏</span>
+                <span style="color: #999;">7个</span>
+            </div>
+            <div style="padding: 15px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between;">
+                <span>💬 我的消息</span>
+                <span style="color: #999;">2条未读</span>
+            </div>
+            <div style="padding: 15px; display: flex; justify-content: space-between;">
+                <span>⚙️ 系统设置</span>
+                <span style="color: #999;">></span>
+            </div>
+        </div>
+        
+        <!-- 退出登录按钮 -->
+        <button class="logout-btn" onclick="logout()">退出登录</button>
+        
+        <!-- 关于信息 -->
+        <div style="text-align: center; margin-top: 30px; color: #999; font-size: 12px;">
+            <p>校园易物 v1.0</p>
+            <p>毕业设计演示系统</p>
+            <p>© 2024 大学生毕业设计项目</p>
+        </div>
+    </div>
+
+    <div class="tab-bar">
+        <a href="index.html">
+            <span style="font-size: 18px;">🏠</span>
+            <span>首页</span>
+        </a>
+        <a href="publish.html">
+            <span style="font-size: 18px;">➕</span>
+            <span>发布</span>
+        </a>
+        <a href="mine.html">
+            <span style="font-size: 18px;">👤</span>
+            <span>我的</span>
+        </a>
+    </div>
+
+    <script>
+        // 页面加载时显示用户信息
+        document.addEventListener('DOMContentLoaded', function() {
+            const username = localStorage.getItem('username') || '游客';
+            document.getElementById('welcome').textContent = `欢迎，${username}`;
+            document.getElementById('username-display').textContent = username;
+        });
+
+        // 退出登录函数
+        function logout() {
+            if(confirm('确定要退出登录吗？')) {
+                // 清除登录状态
+                localStorage.removeItem('isLogin');
+                localStorage.removeItem('username');
+                
+                // 跳转到登录页
+                alert('已退出登录');
+                window.location.href = 'login.html';
+            }
+        }
+    </script>
+</body>
+</html>

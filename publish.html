@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>发布商品 - 校园二手市场</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="header">
+        <h3>📝 发布商品</h3>
+        <span id="welcome"></span>
+    </div>
+
+    <div class="publish-container">
+        <input type="text" id="product-title" placeholder="商品标题（例如：二手教材）">
+        <input type="number" id="product-price" placeholder="价格（元）">
+        <textarea id="product-desc" placeholder="商品描述（新旧程度、功能等）"></textarea>
+        
+        <button onclick="publish()">立即发布</button>
+        
+        <div style="margin-top: 30px; padding: 15px; background: #f0f9ff; border-radius: 5px; font-size: 14px; color: #555;">
+            <p>💡 <strong>发布须知：</strong></p>
+            <p>1. 请如实描述商品状况</p>
+            <p>2. 价格请填写合理金额</p>
+            <p>3. 交易时请注意安全</p>
+        </div>
+    </div>
+
+    <div class="tab-bar">
+        <a href="index.html">
+            <span style="font-size: 18px;">🏠</span>
+            <span>首页</span>
+        </a>
+        <a href="publish.html">
+            <span style="font-size: 18px;">➕</span>
+            <span>发布</span>
+        </a>
+        <a href="mine.html">
+            <span style="font-size: 18px;">👤</span>
+            <span>我的</span>
+        </a>
+    </div>
+
+    <script>
+        // 页面加载时显示用户名
+        document.addEventListener('DOMContentLoaded', function() {
+            const username = localStorage.getItem('username') || '游客';
+            document.getElementById('welcome').textContent = `欢迎，${username}`;
+        });
+
+        // 发布商品的函数
+        function publish() {
+            // 获取输入框的值
+            const title = document.getElementById('product-title').value;
+            const price = document.getElementById('product-price').value;
+            const desc = document.getElementById('product-desc').value;
+            
+            // 验证输入是否完整
+            if(!title || !price || !desc) {
+                alert('请填写完整信息！');
+                return;
+            }
+            
+            if(price <= 0) {
+                alert('价格必须是正数！');
+                return;
+            }
+            
+            // 模拟发布成功
+            alert(`发布成功！\n\n商品：${title}\n价格：¥${price}\n描述：${desc}\n\n（注：这是演示版本，商品仅本次访问有效）`);
+            
+            // 清空输入框
+            document.getElementById('product-title').value = '';
+            document.getElementById('product-price').value = '';
+            document.getElementById('product-desc').value = '';
+            
+            // 提示返回首页
+            if(confirm('发布成功！是否返回首页查看？')) {
+                window.location.href = 'index.html';
+            }
+        }
+    </script>
+</body>
+</html>
